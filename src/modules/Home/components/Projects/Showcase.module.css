@@ -1,0 +1,625 @@
+/* A laptop in the colours of its project. Everything on the scene is measured in parts of its width (cqw). */
+.panel {
+  position: relative;
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --focus: var(--front);
+  --mono-filter: none;
+  display: grid;
+  grid-template: "words scene" 1fr "steer steer" auto / minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: 12px clamp(24px, 3vw, 64px);
+  align-items: center;
+  overflow: hidden;
+  margin: clamp(36px, 4.4vw, 64px) 8px 0;
+  padding: clamp(24px, 3.4vh, 56px) max(calc(var(--side) - 8px), calc((100vw - 1440px) / 2 + var(--side) - 8px)) 24px;
+  border-radius: 32px;
+  background: var(--back);
+  color: var(--front);
+  transition:
+    background-color 0s 0.75s,
+    color 0.4s;
+}
+
+/* The colour of the next project spreads out from the laptop */
+.wash {
+  position: absolute;
+  inset: 0;
+  background: var(--back);
+  animation: spread 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at 66% 62%);
+  }
+  to {
+    clip-path: circle(120% at 66% 62%);
+  }
+}
+
+.panel > :not(.wash) {
+  position: relative;
+}
+
+/* The words */
+.words {
+  grid-area: words;
+}
+
+.words > * {
+  animation: arrive 0.7s calc(0.28s + var(--n, 0) * 70ms) var(--out) both;
+}
+
+.words > :nth-child(2) {
+  --n: 1;
+}
+
+.words > :nth-child(3) {
+  --n: 2;
+}
+
+.words > :nth-child(4) {
+  --n: 3;
+}
+
+.words > :nth-child(5) {
+  --n: 4;
+}
+
+.words > :nth-child(6) {
+  --n: 5;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+.kind {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.words h3 {
+  margin: 8px 0 16px -0.03em;
+  font-size: clamp(38px, min(4.7vw, 8.6vh), 76px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.summary {
+  max-width: 32ch;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.4;
+}
+
+.points {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0;
+  font-size: 16.5px;
+  font-weight: 550;
+}
+
+.points li {
+  display: flex;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.points svg {
+  flex: none;
+  margin-top: 1px;
+  font-size: 21px;
+}
+
+.tech {
+  margin-bottom: 26px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The scene. The body, the lid and its back were rendered in Blender (74 wide, 47 high and 47 deep, in cqw).
+   The camera stood 210 away, 17 degrees above and 9 degrees to the side, so the lid turns in the same view here. */
+.scene {
+  grid-area: scene;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1.17;
+  width: min(88%, (100svh - 270px) * 1.17);
+  min-width: 0;
+  justify-self: center;
+}
+
+.laptop {
+  position: absolute;
+  left: 15cqw;
+  top: 12cqw;
+  width: 74cqw;
+  height: 47cqw;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.laptop:active {
+  cursor: grabbing;
+}
+
+.body {
+  position: absolute;
+  left: -23cqw;
+  top: -8.5cqw;
+  width: 110cqw;
+  max-width: none;
+  height: 92cqw;
+  pointer-events: none;
+}
+
+.hinge {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: perspective(210cqw) rotateX(-17deg) rotateY(-9deg);
+}
+
+.lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: rotateX(-88.6deg);
+  transition: transform 0.52s cubic-bezier(0.55, 0, 0.7, 0.35);
+}
+
+.scene[data-open="true"] .lid {
+  transform: rotateX(9deg);
+  transition: transform 1.05s 0.08s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.screen,
+.shell {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+:is(.screen, .shell) > img {
+  position: absolute;
+  inset: -0.5cqw;
+  width: calc(100% + 1cqw);
+  max-width: none;
+  height: calc(100% + 1cqw);
+}
+
+.screen > div {
+  position: absolute;
+  inset: 1.5cqw 1.8cqw;
+  overflow: hidden;
+  border-radius: 0.9cqw;
+  background: #000;
+}
+
+.screen > div :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.screen .layer {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.screen .layer[data-on="true"] {
+  opacity: 1;
+}
+
+/* The window behind you, mirrored in the glass. It moves a little with the mouse. */
+.glass {
+  position: absolute;
+  inset: 0 -20%;
+  background: linear-gradient(
+    112deg,
+    transparent 55%,
+    rgb(255 255 255 / 9%) 55.2% 67%,
+    transparent 67.2% 69%,
+    rgb(255 255 255 / 6%) 69.2% 74%,
+    transparent 74.2%
+  );
+  translate: calc(var(--mx, 0) * -16cqw);
+  transition: translate 0.6s var(--out);
+}
+
+/* The dark screen wakes up while the lid opens */
+.screen > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transition: opacity 0.2s;
+}
+
+.scene[data-open="true"] .screen > div::after {
+  opacity: 0;
+  transition: opacity 0.5s 0.4s;
+}
+
+.shell {
+  transform: rotateY(180deg) translateZ(1cqw);
+}
+
+.rim {
+  position: absolute;
+  left: 2.2cqw;
+  right: 2.2cqw;
+  top: 0;
+  height: 1cqw;
+  background: #aeb2b9;
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+
+/* Things that jump out of the screen, one after the other */
+.things {
+  position: absolute;
+  left: 50cqw;
+  top: 35.5cqw;
+}
+
+.thing {
+  position: absolute;
+  opacity: 0;
+  translate: -50% calc(-50% + 3cqw);
+  scale: 0.06;
+  transition:
+    translate 0.3s ease-in,
+    scale 0.3s ease-in,
+    opacity 0.12s 0.2s;
+}
+
+.scene[data-open="true"] .thing {
+  opacity: 1;
+  translate: calc(var(--x) * 1cqw - 50%) calc(var(--y) * 1cqw - 50%);
+  scale: 1;
+  transition:
+    translate 1.15s calc(0.62s + var(--n) * 75ms) var(--spring),
+    scale 1.15s calc(0.62s + var(--n) * 75ms) var(--spring),
+    opacity 0.1s calc(0.62s + var(--n) * 75ms);
+}
+
+@starting-style {
+  .scene[data-open="true"] .thing {
+    opacity: 0;
+    translate: -50% calc(-50% + 3cqw);
+    scale: 0.06;
+  }
+}
+
+/* Things close to you follow the mouse more than things far away */
+.grab {
+  translate: calc(var(--mx, 0) * (3 + var(--n)) * 1cqw) calc(var(--my, 0) * (2 + var(--n)) * 0.8cqw);
+  transition: translate 0.6s var(--out);
+  cursor: grab;
+  touch-action: none;
+}
+
+.grab:active {
+  cursor: grabbing;
+}
+
+.bob,
+.spin {
+  rotate: var(--turn);
+  animation: bob calc(4.4s + var(--n) * 0.35s) calc(var(--n) * -0.9s) ease-in-out infinite alternate;
+}
+
+.spin {
+  animation: spin 9s linear infinite;
+}
+
+.thing img {
+  width: 100%;
+  filter: drop-shadow(0 1.6cqw 1.6cqw rgb(0 0 0 / 26%));
+}
+
+.thing [class*="phone"] img {
+  filter: none;
+}
+
+@keyframes bob {
+  from {
+    translate: 0 -0.9cqw;
+    rotate: calc(var(--turn) - 3deg);
+  }
+  to {
+    translate: 0 0.9cqw;
+    rotate: calc(var(--turn) + 3deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Speech bubbles, a receipt and a message */
+.say,
+.sent {
+  display: block;
+  padding: 0.5em 0.85em 0.55em;
+  border-radius: 1em 1em 1em 0.2em;
+  background: #fff;
+  color: #0c3a33;
+  font-size: clamp(14px, 3.5cqw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 1.4cqw 2.6cqw -1cqw rgb(0 0 0 / 40%);
+}
+
+.thing:nth-child(3) .say {
+  border-radius: 1em 1em 0.2em 1em;
+  background: #0c3a33;
+  color: #fff;
+}
+
+.thing:nth-child(5) .say {
+  background: #ff7f5c;
+  color: #2b0c03;
+}
+
+.sent {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: #10231a;
+  font-size: clamp(13px, 2.8cqw, 22px);
+}
+
+.sent svg {
+  font-size: 1.4em;
+  color: #17a054;
+}
+
+.receipt {
+  display: grid;
+  gap: 1cqw;
+  padding: 2.6cqw 2.2cqw 4cqw;
+  background: #fffef9;
+  color: #3a3a36;
+  font-size: 2.1cqw;
+  line-height: 1.25;
+  filter: drop-shadow(0 1.6cqw 1.6cqw rgb(0 0 0 / 28%));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 97%,
+    92% 100%,
+    84% 97%,
+    76% 100%,
+    68% 97%,
+    60% 100%,
+    52% 97%,
+    44% 100%,
+    36% 97%,
+    28% 100%,
+    20% 97%,
+    12% 100%,
+    0 97%
+  );
+}
+
+.receipt b {
+  padding-bottom: 1.2cqw;
+  border-bottom: 0.3cqw dashed #b9b7ab;
+  font-size: 3cqw;
+  letter-spacing: -0.03em;
+}
+
+.receipt strong {
+  margin-top: 0.6cqw;
+  padding: 0.7cqw 0;
+  border-radius: 0.8cqw;
+  background: #0b6b48;
+  color: #fff;
+  text-align: center;
+  font-size: 2.6cqw;
+}
+
+.receipt span::after {
+  content: "";
+  float: right;
+  width: 4cqw;
+  height: 1.1cqw;
+  margin-top: 0.75cqw;
+  border-radius: 1cqw;
+  background: #cfcdc2;
+}
+
+/* Choose a project by its object */
+.steer {
+  grid-area: steer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  transition:
+    scale 0.35s var(--out),
+    background-color 0.6s;
+}
+
+.thumbs {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--front) 13%, transparent);
+}
+
+.thumbs button {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 7px;
+  border-radius: 16px;
+  transition:
+    background-color 0.3s,
+    translate 0.4s var(--out);
+}
+
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: scale 0.5s var(--spring);
+}
+
+.thumbs [aria-pressed="true"] {
+  background: #fff;
+}
+
+.thumbs [aria-pressed="true"] img {
+  scale: 1.12;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    scale: 1.08;
+  }
+
+  .thumbs button:hover img {
+    scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lid {
+    transform: rotateX(9deg);
+  }
+}
+
+/* Tablets and phones: the laptop first, then the words */
+@media (max-width: 900px) {
+  .panel {
+    grid-template: "scene" "steer" "words" / minmax(0, 1fr);
+    gap: 0;
+    padding: 20px calc(var(--side) - 8px) 26px;
+    border-radius: 26px;
+  }
+
+  .scene {
+    width: min(92%, 560px);
+    aspect-ratio: 1.15;
+  }
+
+  .steer {
+    gap: 8px;
+    margin: 4px 0 26px;
+  }
+
+  .thumbs {
+    flex: 0 1 460px;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .thumbs button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 50px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .scene {
+    width: 94%;
+  }
+
+  /* The swipe and the pictures are enough here */
+  .arrow {
+    display: none;
+  }
+
+  .words {
+    min-height: 446px;
+  }
+
+  .words h3 {
+    font-size: clamp(34px, 11vw, 48px);
+  }
+
+  .actions .btn {
+    flex: 1 1 0;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 345px) {
+  .thumbs button {
+    height: 42px;
+    padding: 2px;
+    border-radius: 11px;
+  }
+}
+
+/* A phone held sideways */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+  .scene {
+    width: min(100%, 480px);
+  }
+}

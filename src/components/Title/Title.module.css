@@ -1,0 +1,52 @@
+.title {
+  position: relative;
+  width: fit-content;
+}
+
+.title span {
+  display: block;
+  clip-path: inset(-10% 100% -10% 0);
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  inset: -0.02em -0.08em -0.06em;
+  border-radius: 0.1em;
+  background: var(--bar, var(--lit));
+  clip-path: inset(0 100% 0 0);
+}
+
+.title[data-seen="true"] span {
+  animation: uncover 1.15s both;
+}
+
+.title[data-seen="true"]::after {
+  animation: sweep 1.15s both;
+}
+
+@keyframes sweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  46%,
+  52% {
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes uncover {
+  0%,
+  52% {
+    clip-path: inset(-10% 100% -10% 0);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  100% {
+    clip-path: inset(-10% -4% -10% 0);
+  }
+}

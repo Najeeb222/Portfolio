@@ -1,6 +1,6 @@
 # Najeeb Portfolio
 
-A portfolio website built with Next.js, React, TypeScript, Material UI, Motion, and GSAP.
+A portfolio website built with Next.js, React, TypeScript, Three.js, and Motion.
 
 ## Getting started
 

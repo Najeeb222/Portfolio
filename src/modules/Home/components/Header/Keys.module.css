@@ -1,0 +1,126 @@
+.board {
+  --light: var(--lit);
+  --key: 60px;
+  --gap: 6px;
+  position: relative;
+  z-index: 3; /* Above the badge, so the keys can be pressed */
+  width: max-content;
+  margin-top: 38px;
+  padding: 12px 14px 14px;
+  border-radius: 20px;
+  background: linear-gradient(#34343a, #222226);
+  /* The thickness of the keyboard, then its shadow */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 7px 0 #131316,
+    0 8px 0 #000,
+    0 34px 40px -14px rgb(0 0 0 / 60%);
+  transform: perspective(1000px) rotateX(20deg) rotateZ(-2.5deg);
+  transform-origin: 0 50%;
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+}
+
+.row + .row {
+  margin: 7px 0 0 calc(var(--key) * 0.36);
+}
+
+.row:first-child {
+  margin-right: calc(var(--key) * 0.36);
+}
+
+/* The lower part of a key is its side; the cap sits on top and sinks when pressed */
+.key {
+  position: relative;
+  width: var(--key);
+  height: calc(var(--key) * 0.95);
+  border-radius: calc(var(--key) * 0.2);
+  background: linear-gradient(#c9c9d0, #8d8d97);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 55%);
+}
+
+.key span {
+  position: absolute;
+  inset: 0 2px calc(var(--key) * 0.15);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--key) * 0.17);
+  background: linear-gradient(#ffffff, #ebebf0);
+  box-shadow: inset 0 -2px 3px rgb(20 20 30 / 9%);
+  transition:
+    translate 0.22s var(--out),
+    background-color 0.2s;
+}
+
+.key img {
+  width: calc(var(--key) * 0.48);
+  height: calc(var(--key) * 0.48);
+  object-fit: contain;
+}
+
+.key[data-down="true"] span {
+  translate: 0 6px;
+  background: var(--light);
+  transition-duration: 0.08s;
+}
+
+.space {
+  position: relative;
+  height: calc(var(--key) * 0.74);
+  margin: 7px calc(var(--key) * 0.5) 0;
+  border-radius: 12px;
+  background: linear-gradient(#c9c9d0, #8d8d97);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 55%);
+}
+
+.space span {
+  position: absolute;
+  inset: 0 2px calc(var(--key) * 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  background: linear-gradient(#ffffff, #ebebf0);
+  color: #5a5a63;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.space b {
+  color: #141416;
+}
+
+@media (max-width: 1100px), (max-height: 800px) {
+  .board {
+    --key: 52px;
+    margin-top: 28px;
+  }
+
+}
+
+@media (max-width: 860px) and (orientation: portrait), (max-width: 560px) {
+  .key:last-child {
+    display: none;
+  }
+
+  .board {
+    --key: min((100vw - 138px) / 5.36, 74px);
+    margin: 34px auto 6px;
+    transform: perspective(900px) rotateX(18deg);
+    transform-origin: 50% 0;
+  }
+
+  .space span {
+    font-size: clamp(11.5px, 3.8vw, 14.5px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 640px) {
+  .board {
+    display: none;
+  }
+}

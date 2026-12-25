@@ -16,7 +16,7 @@ pnpm-error.log*
 
 # Build output
 dist/
-build/
+/build/
 .out/
 
 # Editor settings and system files

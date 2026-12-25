@@ -1,35 +1,17 @@
+import Intro from "@components/Intro/Intro";
 import { AppLayout } from "@layouts/index";
-import {
-  ContactWithMe,
-  Experience,
-  Features,
-  Header,
-  MyPortfolio,
-  MyResume,
-  PortfolioLoader,
-} from "@modules/Home/components";
-import { Divider, Stack } from "@mui/material";
+import { About, ContactWithMe, Experience, Header, Projects, Skills } from "@modules/Home/components";
 
 const HomeContainer = () => (
-  <>
-    <PortfolioLoader />
-    <AppLayout>
-      <Stack gap={{ xs: "80px", md: "110px" }} px={{ md: 0, xs: "16px" }}>
-        <Header />
-        <Divider />
-        <Features />
-        <Divider />
-        <MyPortfolio />
-        <Divider />
-        <Experience />
-        <Divider />
-        <MyResume />
-        <Divider />
-        <ContactWithMe />
-        <Divider />
-      </Stack>
-    </AppLayout>
-  </>
+  <AppLayout>
+    <Intro />
+    <Header />
+    <About />
+    <Skills />
+    <Projects />
+    <Experience />
+    <ContactWithMe />
+  </AppLayout>
 );
 
 export default HomeContainer;

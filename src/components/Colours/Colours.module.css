@@ -1,0 +1,53 @@
+.colours {
+  display: flex;
+}
+
+.colours button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+}
+
+.colours button::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dots));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+  transition:
+    scale 0.4s var(--out),
+    box-shadow 0.3s;
+}
+
+.colours button:hover::before {
+  scale: 1.2;
+}
+
+.lime {
+  --dots: #0f3d2e 50%, #c6f04f 50%;
+}
+
+.yellow {
+  --dots: #1f1e1a 50%, #ffcf33 50%;
+}
+
+.pink {
+  --dots: #1c4436 50%, #ffb7cf 50%;
+}
+
+.wine {
+  --dots: #5a1022 50%, #ffab8a 50%;
+}
+
+/* A ring around the pair in use */
+:global([data-colour="lime"]) .lime::before,
+:global([data-colour="yellow"]) .yellow::before,
+:global([data-colour="pink"]) .pink::before,
+:global([data-colour="wine"]) .wine::before {
+  scale: 0.8;
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--ink);
+}

@@ -1,0 +1,79 @@
+.rise,
+.slide,
+.pop {
+  --look: rise;
+}
+
+.slide {
+  --look: slide;
+}
+
+.pop {
+  --look: pop;
+}
+
+:is(.rise, .slide, .pop)[data-seen="false"] > * {
+  opacity: 0;
+}
+
+:is(.rise, .slide, .pop)[data-seen="true"] > * {
+  animation: var(--look) 0.75s calc(var(--n, 9) * 75ms) var(--out) both;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(1) {
+  --n: 0;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(2) {
+  --n: 1;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(3) {
+  --n: 2;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(4) {
+  --n: 3;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(5) {
+  --n: 4;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(6) {
+  --n: 5;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(7) {
+  --n: 6;
+}
+
+:is(.rise, .slide, .pop) > :nth-child(8) {
+  --n: 7;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    translate: -44px 0;
+  }
+}
+
+/* Like a key that comes back up */
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  45% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}

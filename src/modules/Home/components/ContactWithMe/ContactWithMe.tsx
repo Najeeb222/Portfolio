@@ -1,263 +1,188 @@
 "use client";
 
 import {
-  CardWrapper,
-  CustomButton,
-  FindWithMe,
-  Reveal,
-  SectionHeading,
-} from "@components/index";
-import { COLORS } from "@constants/color";
-import { ArrowForward } from "@mui/icons-material";
-import {
-  Box,
-  Container,
-  Grid,
-  InputLabel,
-  Stack,
-  TextField,
-  Typography,
-  Snackbar,
-  Alert,
-} from "@mui/material";
-import { useState } from "react";
-import Image from "next/image";
+  CheckCircleRounded,
+  ContentCopyRounded,
+  EmailOutlined,
+  GitHub,
+  LinkedIn,
+  SendRounded,
+  WhatsApp,
+} from "@components/icons";
+import { motion, useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Reveal, Stagger, Title } from "@components/index";
+import { site } from "@constants/site";
+import s from "./ContactWithMe.module.css";
+
+// What people may need, with an example of a message
+const needs = [
+  { name: "Business website", example: "Hi Najeeb, I run a clinic in Dubai and I need a website in two languages." },
+  { name: "3D website", example: "Hi Najeeb, I sell perfume and I want a website that people can play with." },
+  { name: "Web app", example: "Hi Najeeb, I have three shops and I need an app to keep track of the stock." },
+  { name: "Something else", example: "Hi Najeeb, I have an idea and I want to know if you can build it." },
+];
+
+/** Types the example into the empty message field, letter by letter. */
+const useTyping = (text: string) => {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const seen = useInView(field, { once: true, margin: "0px 0px -60px 0px" });
+  useEffect(() => {
+    const box = field.current;
+    if (!box || !seen) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      box.placeholder = text;
+      return;
+    }
+    let letters = 0;
+    const timer = setInterval(() => {
+      box.placeholder = text.slice(0, ++letters);
+      if (letters >= text.length) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [seen, text]);
+  return field;
+};
 
 const ContactWithMe = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [snackbarSeverity, setSnackbarSeverity] = useState<"success" | "error">(
-    "success",
-  );
-  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [copied, setCopied] = useState(false);
+  const [need, setNeed] = useState(0);
+  const message = useTyping(needs[need].example);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const send = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSubmitting(true);
-
-    const formData = new FormData(event.currentTarget);
-
-    // Replace this with your actual Web3Forms Access Key
-    formData.append("access_key", "59dbb9fc-fbaa-40a5-b317-8431da2f6463");
-
+    const data = new FormData(event.currentTarget);
+    data.append("access_key", site.formKey);
+    data.append("subject", `New message from ${data.get("name")}: ${data.get("need")}`);
+    setState("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setSnackbarMessage("Message sent successfully!");
-        setSnackbarSeverity("success");
-        setOpenSnackbar(true);
-        // Reset form
-        (event.target as HTMLFormElement).reset();
-      } else {
-        console.error("Error", data);
-        setSnackbarMessage(data.message || "Something went wrong.");
-        setSnackbarSeverity("error");
-        setOpenSnackbar(true);
-      }
-    } catch (error) {
-      console.error("Error submitting form", error);
-      setSnackbarMessage("Something went wrong. Please try again later.");
-      setSnackbarSeverity("error");
-      setOpenSnackbar(true);
-    } finally {
-      setIsSubmitting(false);
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const result = await response.json();
+      setState(result.success ? "sent" : "failed");
+    } catch {
+      setState("failed");
     }
   };
 
-  const handleCloseSnackbar = () => {
-    setOpenSnackbar(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      location.href = `mailto:${site.email}`;
+    }
   };
 
   return (
-    <Container
-      maxWidth={"lg"}
-      disableGutters
-      component={"section"}
-      id="contact"
-    >
-      <SectionHeading eyebrow="Contact" title="Let's Work Together" />
-      <Grid container spacing={{ md: 6, xs: 2 }} gap={"20px"} mx={"auto"}>
-        <Grid item xs={12} sm={5}>
-          <Reveal style={{ height: "100%" }}>
-          <CardWrapper
-            width={"100%"}
-            height={"100%"}
-            p={{ md: " 0 30px 30px", xs: "0 15px 15px" }}
-          >
-            <Box
-              sx={{
-                height: "300px",
-                position: "relative",
-                overflow: "hidden",
-                width: "100%",
-                borderRadius: "10px",
-              }}
-            >
-              <Image src="/assets/images/headerImg.png" alt="Najeeb Ullah" fill sizes="(max-width: 600px) 100vw, 40vw" style={{ objectFit: "cover", objectPosition: "center top" }} />
-            </Box>
-            <Stack sx={{ gap: { md: "24px", sm: "20px", xs: "16px" } }}>
-              <Typography
-                variant="h4"
-                sx={{
-                  color: COLORS.headingWv,
-                  fontSize: { md: "29px", sm: "26px", xs: "20px" },
-                  fontWeight: 700,
-                }}
-              >
-                Najeeb Ullah
-              </Typography>
-              <Typography sx={textStyle}>MERN Stack Developer</Typography>
-              <Typography sx={textStyle}>
-                Available for freelance opportunities. Let’s connect and build
-                something amazing.
-              </Typography>
-              <Typography sx={textStyle}>
-                Phone: <span> +923490302906</span>
-              </Typography>
-              <Typography sx={textStyle}>
-                Email: <span> Najeeb13750@gmail.com</span>
-              </Typography>
-              <FindWithMe />
-            </Stack>
-          </CardWrapper>
+    <section id="contact" className={s.contact}>
+      <div className={`${s.panel} opens`}>
+        <div>
+          <Title>Contact me</Title>
+          <Reveal delay={0.35}>
+            <p className={s.lead}>Tell me what you want to build. Write here, or send me a message on WhatsApp.</p>
+            <Stagger look="slide" className={s.ways}>
+              <li>
+                <a href={site.whatsapp} target="_blank" rel="noreferrer">
+                  <WhatsApp /> <span>{site.phone}</span>
+                </a>
+              </li>
+              <li className={s.email}>
+                <a href={`mailto:${site.email}`}>
+                  <EmailOutlined /> <span>{site.email}</span>
+                </a>
+                <button type="button" onClick={copy} aria-label="Copy the email address">
+                  {copied ? "Copied" : <ContentCopyRounded />}
+                </button>
+              </li>
+              <li>
+                <a href={site.socials[0].href} target="_blank" rel="noreferrer">
+                  <LinkedIn /> <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href={site.socials[1].href} target="_blank" rel="noreferrer">
+                  <GitHub /> <span>GitHub</span>
+                </a>
+              </li>
+            </Stagger>
           </Reveal>
-        </Grid>
-        <Grid item xs={12} sm={6.5}>
-          <Reveal delay={0.15}>
-          <CardWrapper width="100%" height="auto" p={"20px"}>
-            <form onSubmit={handleSubmit}>
-              <Stack
-                direction={{ md: "row", xs: "column" }}
-                sx={{ display: "flex", gap: "20px", mb: 2 }}
-              >
-                <Box width="100%">
-                  <InputLabel
-                    sx={{
-                      mb: { md: 3, sm: 2, xs: 1.5 },
-                      fontSize: { md: "16px", sm: "14px", xs: "12px" },
-                    }}
-                  >
-                    Name
-                  </InputLabel>
-                  <TextField
-                    type="text"
-                    name="name"
-                    required
-                    fullWidth
-                    sx={TextFieldStyle}
-                  />
-                </Box>
-                <Box width="100%">
-                  <InputLabel
-                    sx={{
-                      mb: { md: 3, sm: 2, xs: 1.5 },
-                      fontSize: { md: "16px", sm: "14px", xs: "12px" },
-                    }}
-                  >
-                    Phone Number
-                  </InputLabel>
-                  <TextField
-                    type="tel"
-                    name="phone"
-                    required
-                    fullWidth
-                    sx={TextFieldStyle}
-                  />
-                </Box>
-              </Stack>
+        </div>
 
-              <InputLabel
-                sx={{ fontSize: { md: "16px", sm: "14px", xs: "12px" } }}
-              >
-                Email
-              </InputLabel>
-              <TextField
-                type="email"
-                name="email"
-                required
-                fullWidth
-                sx={TextFieldStyle}
-              />
-
-              <InputLabel
-                sx={{ fontSize: { md: "16px", sm: "14px", xs: "12px" }, mt: 2 }}
-              >
-                Subject
-              </InputLabel>
-              <TextField
-                type="text"
-                name="subject"
-                required
-                fullWidth
-                sx={TextFieldStyle}
-              />
-
-              <InputLabel
-                sx={{ fontSize: { md: "16px", sm: "14px", xs: "12px" }, mt: 2 }}
-              >
-                YOUR MESSAGE
-              </InputLabel>
-              <TextField
-                type="text"
-                name="message"
-                required
-                multiline
-                rows={6}
-                fullWidth
-                sx={{ ...TextFieldStyle, mb: 3 }}
-              />
-
-              <CustomButton
-                title={isSubmitting ? "SENDING..." : "SEND MESSAGE"}
-                icon={<ArrowForward />}
-                hover
-                type="submit"
-              />
-            </form>
-          </CardWrapper>
-          </Reveal>
-        </Grid>
-      </Grid>
-
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbarSeverity}
-          sx={{ width: "100%" }}
+        {/* The form unfolds like a letter */}
+        <motion.div
+          initial={{ opacity: 0, rotateX: -78, y: 30 }}
+          whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -90px 0px" }}
+          transition={{ type: "spring", stiffness: 58, damping: 13, opacity: { duration: 0.25 } }}
+          style={{ transformPerspective: 1300, originY: 0 }}
         >
-          {snackbarMessage}
-        </Alert>
-      </Snackbar>
-    </Container>
+          {state === "sent" ? (
+            <div className={`${s.form} ${s.sent}`} role="status">
+              <SendRounded className={s.plane} aria-hidden="true" />
+              <CheckCircleRounded />
+              <h3>Your message is sent</h3>
+              <p>Thank you. I will write back to your email address.</p>
+              <button type="button" className="btn" onClick={() => setState("idle")}>
+                Send another
+              </button>
+            </div>
+          ) : (
+            <Stagger as="form" className={s.form} onSubmit={send}>
+              <fieldset>
+                <legend>What do you need?</legend>
+                <div className={s.needs}>
+                  {needs.map(({ name }, index) => (
+                    <label key={name}>
+                      <input
+                        type="radio"
+                        name="need"
+                        value={name}
+                        checked={need === index}
+                        onChange={() => setNeed(index)}
+                      />
+                      <span>{name}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className={s.pair}>
+                <label>
+                  Your name
+                  <input type="text" name="name" autoComplete="name" required />
+                </label>
+                <label>
+                  Your email
+                  <input type="email" name="email" autoComplete="email" required />
+                </label>
+              </div>
+              <label>
+                Your message
+                <textarea ref={message} name="message" rows={5} required />
+              </label>
+              <input
+                type="checkbox"
+                name="botcheck"
+                className={s.trap}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+              <button type="submit" className="btn" disabled={state === "sending"}>
+                {state === "sending" ? "Sending…" : "Send message"} <SendRounded />
+              </button>
+              {state === "failed" && (
+                <p className={s.error} role="alert">
+                  The message was not sent. Please try again, or write to me on WhatsApp.
+                </p>
+              )}
+            </Stagger>
+          )}
+        </motion.div>
+      </div>
+    </section>
   );
 };
 
 export default ContactWithMe;
-
-const TextFieldStyle = {
-  backgroundColor: COLORS.white,
-  "& .MuiOutlinedInput-root": {
-    "&:hover .MuiOutlinedInput-notchedOutline": {
-      border: `1px solid ${COLORS.primary}`,
-    },
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-      border: `1px solid ${COLORS.primary}`,
-    },
-  },
-};
-
-const textStyle = {
-  fontSize: "18px",
-  color: COLORS.bodyWhite,
-};

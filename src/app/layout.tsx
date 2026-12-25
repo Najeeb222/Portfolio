@@ -1,56 +1,47 @@
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
-import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import { site } from "@constants/site";
 import "../index.css";
+import ThemeScript from "@components/ThemeScript/ThemeScript";
 import Providers from "./providers";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
+const font = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font" });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-montserrat",
-});
-
-const description =
-  "Portfolio of Najeeb Ullah, a MERN stack developer building modern, responsive web applications.";
+const title = `${site.name} | ${site.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: {
-    default: "Najeeb Ullah | MERN Stack Developer",
-    template: "%s | Najeeb Ullah",
-  },
-  description,
-  keywords: ["Najeeb Ullah", "MERN stack developer", "React developer", "Next.js developer"],
-  authors: [{ name: "Najeeb Ullah" }],
-  creator: "Najeeb Ullah",
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name }],
+  creator: site.name,
   openGraph: {
-    title: "Najeeb Ullah | MERN Stack Developer",
-    description,
+    title,
+    description: site.description,
     type: "website",
-    images: [{ url: "/assets/images/headerImg.png", alt: "Najeeb Ullah" }],
+    images: [{ url: "/assets/images/share.jpg", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Najeeb Ullah | MERN Stack Developer",
-    description,
-    images: ["/assets/images/headerImg.png"],
+    title,
+    description: site.description,
+    images: ["/assets/images/share.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#1b1a17",
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
+    <html lang="en" className={font.variable} data-theme="light" data-colour="yellow" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body>
-        <AppRouterCacheProvider>
-          <Providers>{children}</Providers>
-        </AppRouterCacheProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

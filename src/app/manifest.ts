@@ -1,18 +1,19 @@
 import type { MetadataRoute } from "next";
+import { site } from "@constants/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Najeeb Ullah — MERN Stack Developer",
-    short_name: "Najeeb Ullah",
-    description: "Portfolio of Najeeb Ullah, MERN stack and Next.js developer.",
+    name: `${site.name}, ${site.role}`,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#ecf0f3",
-    theme_color: "#ff014f",
+    background_color: "#f7f7f5",
+    theme_color: "#1b1a17",
     icons: [
       {
         src: "/icon.png",
-        sizes: "500x500",
+        sizes: "192x192",
         type: "image/png",
       },
     ],

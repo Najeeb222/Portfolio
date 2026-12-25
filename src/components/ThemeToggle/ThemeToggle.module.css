@@ -1,0 +1,40 @@
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  transition: background-color 0.25s;
+}
+
+.toggle:hover {
+  background: var(--soft);
+}
+
+.toggle svg {
+  grid-area: 1 / 1;
+  font-size: 22px;
+  transition:
+    scale 0.5s var(--out),
+    rotate 0.5s var(--out),
+    opacity 0.3s;
+}
+
+.sun {
+  opacity: 0;
+  scale: 0.4;
+  rotate: -90deg;
+}
+
+:global([data-theme="dark"]) .sun {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+
+:global([data-theme="dark"]) .moon {
+  opacity: 0;
+  scale: 0.4;
+  rotate: 90deg;
+}

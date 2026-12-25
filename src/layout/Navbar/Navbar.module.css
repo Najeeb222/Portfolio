@@ -1,0 +1,187 @@
+.header {
+  position: fixed;
+  inset: 24px 0 auto;
+  z-index: 100;
+  padding-inline: var(--side);
+  pointer-events: none;
+}
+
+/* Text fades out before it passes behind the bar */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 auto;
+  height: 94px;
+  background: linear-gradient(var(--bg) 80%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.header[data-veil="true"]::before {
+  opacity: 1;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1280px;
+  height: 64px;
+  margin-inline: auto;
+  padding: 0 10px 0 10px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  transition: background-color 0.4s;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand span {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--brand);
+}
+
+.brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.4;
+  translate: 0 5%;
+  transform-origin: 46% 16%;
+}
+
+.links {
+  display: flex;
+}
+
+.links a {
+  position: relative;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--muted);
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.links a:hover,
+.links a[aria-current] {
+  color: var(--ink);
+}
+
+.links a[aria-current] {
+  background: var(--soft);
+}
+
+.dotsBar {
+  margin-left: 6px;
+}
+
+.links .dotsMenu {
+  display: none;
+}
+
+.menu {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+@media (max-width: 860px) {
+  .header {
+    inset: 16px 0 auto;
+    padding-inline: 16px;
+  }
+
+  .bar {
+    height: 60px;
+    padding: 0 8px;
+  }
+
+  .menu {
+    display: grid;
+  }
+
+  .dotsBar {
+    display: none;
+  }
+
+  .links .dotsMenu {
+    display: flex;
+    gap: 14px;
+    margin: 6px 0 2px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .links {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 35%);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -12px;
+    transition:
+      opacity 0.3s,
+      translate 0.45s var(--out),
+      visibility 0.3s;
+  }
+
+  .bar[data-open="true"] .links {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  .links a {
+    padding: 15px 16px;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+}
+
+/* Very narrow windows: everything in the bar gets a little smaller, and the name stays on one line */
+@media (max-width: 340px) {
+  .header {
+    padding-inline: 10px;
+  }
+
+  .bar {
+    gap: 0;
+  }
+
+  .brand {
+    gap: 9px;
+    font-size: 16.5px;
+  }
+
+  .brand span {
+    width: 40px;
+    height: 40px;
+  }
+}

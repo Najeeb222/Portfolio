@@ -1,0 +1,335 @@
+.hero {
+  padding: 12px;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  height: calc(100svh - 24px);
+  min-height: 640px;
+  max-height: 1100px;
+  overflow: hidden;
+  border-radius: 32px;
+  color: var(--on-hero);
+  background: var(--hero);
+  --brand: var(--hero-btn);
+  --on-brand: var(--on-hero-btn);
+  --focus: var(--on-hero);
+}
+
+/* The badge can be pulled over the words, but the buttons stay on top and can always be clicked */
+.badge {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A sideways swipe moves the card, an up or down swipe scrolls the page */
+.badge canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.hint {
+  position: absolute;
+  z-index: 1;
+  bottom: 4.2%;
+  left: 73%;
+  translate: -50% 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--hero-soft);
+}
+
+/* Only for browsers without 3D, where the card cannot be dragged */
+.panel:has(.flat) :is(.hint, .tapHint) {
+  display: none;
+}
+
+.flat {
+  position: absolute;
+  top: 0;
+  left: 73%;
+  height: 86%;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.flat::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 60% calc(50% - 22px);
+  width: 44px;
+  background: #0d0e14;
+}
+
+.flat img {
+  position: relative;
+  height: 70%;
+  width: auto;
+  border-radius: 22px;
+}
+
+.text {
+  /* Lines up with the menu and the sections below */
+  padding: 88px 0 24px max(clamp(16px, 5vw - 12px, 68px), (100vw - 1440px) / 2 + 68px);
+}
+
+/* The words come in when the first screen opens; the keyboard is already there */
+.text > :not([data-keyboard]) {
+  animation: rise 0.9s 1.5s var(--out) both;
+}
+
+.text > .role {
+  animation-delay: 1.58s;
+}
+
+.text > .line {
+  animation-delay: 1.66s;
+}
+
+.text > .buttons {
+  animation-delay: 1.74s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+
+.text h1 {
+  font-size: clamp(56px, 6.8vw, 98px); /* The whole name fits on one line */
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.text h1 span {
+  display: block;
+  margin-bottom: 0.18em;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tapHint {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  display: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hero-soft);
+}
+
+.role {
+  margin-top: 26px;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.line {
+  max-width: 48ch;
+  margin-top: 12px;
+  font-size: 19px;
+  color: var(--hero-soft);
+}
+
+.buttons {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1100px) {
+  .text h1 {
+    font-size: clamp(44px, 6.7vw, 74px);
+  }
+}
+
+/* Phones and upright tablets: the badge first, then the words */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 560px) {
+  .hero {
+    padding: 8px;
+  }
+
+  .panel {
+    --screen: calc(100svh - 16px);
+    grid-template: calc(var(--screen) * 0.6) auto / minmax(0, 1fr);
+    align-items: start;
+    height: auto;
+    min-height: var(--screen);
+    max-height: none;
+    border-radius: 26px;
+  }
+
+  /* The badge keeps to the first screen; the keyboard comes below it */
+  .badge {
+    inset: 0 0 auto;
+    height: var(--screen);
+  }
+
+  .text {
+    grid-area: 2 / 1;
+    padding: 10px 22px 34px;
+  }
+
+  .text h1 {
+    font-size: min((100vw - 60px) / 6.2, 96px);
+  }
+
+  .text {
+    position: relative;
+  }
+
+  .tapHint {
+    display: block;
+  }
+
+  .role {
+    margin-top: 12px;
+    font-size: clamp(14px, (100vw - 78px) / 15.8, 28px);
+  }
+
+  .line {
+    margin-top: 7px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .flat {
+    left: 50%;
+    height: calc(var(--screen) * 0.56);
+  }
+
+  .buttons {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .buttons a {
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+}
+
+/* Short phones: a smaller card, so the buttons are on the first screen too */
+@media (max-width: 560px) and (max-height: 740px) and (orientation: portrait) {
+  .panel {
+    grid-template-rows: calc(var(--screen) * 0.565) auto;
+  }
+
+  .text {
+    padding: 6px 22px 28px;
+  }
+
+  .tapHint {
+    top: 6px;
+  }
+
+  .buttons {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .buttons a {
+    flex: 1;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+}
+
+/* Very narrow windows: both buttons stay on one line */
+@media (max-width: 345px) {
+  .line {
+    font-size: 16px;
+  }
+
+  .text .buttons a {
+    min-height: 48px;
+    padding: 0 8px;
+    font-size: 14.5px;
+  }
+
+  .buttons a:first-child {
+    flex: 1.5;
+  }
+
+  .buttons svg {
+    display: none;
+  }
+}
+
+/* Phones held sideways */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero {
+    padding: 8px;
+  }
+
+  .panel {
+    height: calc(100svh - 16px);
+    min-height: 330px;
+    border-radius: 24px;
+  }
+
+  .text {
+    padding: 72px 0 8px 24px;
+  }
+
+  .text h1 {
+    font-size: clamp(34px, 5.4vw, 50px);
+  }
+
+  .role {
+    margin-top: 10px;
+    font-size: 19px;
+  }
+
+  .line {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .buttons {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .buttons a {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+
+  .buttons svg {
+    display: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}

@@ -1,9 +1,7 @@
-export { default as CardWrapper } from "./CardWrapper/CardWrapper";
-export { default as CustomButton } from "./CustomButton/CustomButton";
-export { default as CustomCard } from "./CustomCard/CustomCard";
-export { default as PortfolioCard } from "./PortfolioCard/PortfolioCard";
-export { default as FindWithMe } from "./FindWithMe/FindWithMe";
 export { default as Reveal } from "./Reveal/Reveal";
-export { default as SectionHeading } from "./SectionHeading/SectionHeading";
-export { default as ProjectDialog } from "./ProjectDialog/ProjectDialog";
-export { default as FeaturedProject } from "./FeaturedProject/FeaturedProject";
+export { default as Count } from "./Count/Count";
+export { default as Stagger } from "./Stagger/Stagger";
+export { default as Title } from "./Title/Title";
+export { default as Tech } from "./Tech/Tech";
+export { Browser, Phone } from "./Frames/Frames";
+export { default as Caps } from "./Caps/Caps";

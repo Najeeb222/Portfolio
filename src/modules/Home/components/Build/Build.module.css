@@ -1,0 +1,979 @@
+/* The visitor scrolls, the panel stays, and a website gets built.
+   Build.tsx sets --drawn, --rolled, --open, --live and --fill from 0 to 1. Without motion the finished page is shown. */
+.build {
+  --drawn: 1;
+  --rolled: 1;
+  --open: 0;
+  --live: 1;
+  --fill: 1;
+  position: relative;
+  margin-top: clamp(72px, 8vw, 120px);
+}
+
+.pin {
+  padding: 88px 8px 8px; /* The menu stays above the panel */
+}
+
+.panel {
+  --back: var(--soft);
+  --front: var(--ink);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  height: 100%;
+  overflow: hidden;
+  padding: 28px max(calc(var(--side) - 8px), calc((100vw - 1440px) / 2 + var(--side) - 8px)) 32px;
+  border-radius: 32px;
+  background: var(--back);
+  color: var(--front);
+  transition:
+    background-color 0.7s,
+    color 0.5s;
+}
+
+.pin[data-step="1"] .panel {
+  --back: var(--brand);
+  --front: var(--on-brand);
+}
+
+.pin[data-step="2"] .panel {
+  --back: var(--panel);
+  --front: #ffffff;
+}
+
+.pin[data-step="3"] .panel {
+  --back: var(--tint);
+  --front: var(--ink);
+}
+
+/* The four steps */
+.words h3 {
+  max-width: 11ch;
+  font-size: clamp(22px, min(2.3vw, 4vh), 36px);
+}
+
+.words ol {
+  margin-top: clamp(16px, 4vh, 44px);
+}
+
+.words li {
+  position: relative;
+}
+
+.words button {
+  display: block;
+  width: 100%;
+  padding: clamp(4px, 1vh, 10px) 0;
+  text-align: left;
+  font-size: clamp(32px, min(4.5vw, 8vh), 72px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.4s;
+}
+
+.words :is([data-now="true"] button, button:hover) {
+  opacity: 1;
+}
+
+.words li > div {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s var(--out),
+    opacity 0.4s;
+}
+
+.words [data-now="true"] > div {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.words p {
+  max-width: 30ch;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.words p::after {
+  content: "";
+  display: block;
+  height: 16px;
+}
+
+.words li > i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.words li > i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+
+.words [data-done="true"] > i::after {
+  scale: 1 1;
+}
+
+.words [data-now="true"] > i::after {
+  scale: var(--fill) 1;
+}
+
+/* The stage. Everything on it is measured in parts of its width (cqw). */
+.stage {
+  --lift: 11cqw;
+  --tilt: 56deg;
+  --turn: 40deg;
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, (100svh - 150px) * 1.35);
+  aspect-ratio: 1.35;
+  justify-self: center;
+}
+
+.float {
+  perspective: 260cqw;
+}
+
+.sheet {
+  --bar: clamp(18px, 4.4cqw, 34px);
+  position: relative;
+  width: 86cqw;
+  height: calc(var(--bar) + 86cqw * 0.625);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--open) * 3cqw)) rotateX(calc(var(--open) * var(--tilt)))
+    rotateZ(calc(var(--open) * var(--turn) * -1 - (1 - var(--rolled)) * 1.6deg))
+    scale(calc(1 - var(--open) * 0.32));
+}
+
+.plate {
+  --z: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--open) * var(--z) * var(--lift) + var(--z) * 0.5px));
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.8cqw;
+}
+
+/* Bottom: the database */
+.data {
+  --z: -2;
+}
+
+.data,
+.code {
+  opacity: clamp(0, var(--open) * 6, 1);
+}
+
+.data .face {
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 1fr 0.7fr;
+  gap: 1.1cqw;
+  padding: 2.4cqw;
+  background: var(--brand);
+}
+
+.data .face i {
+  border-radius: 0.7cqw;
+  background: color-mix(in srgb, var(--on-brand) 16%, transparent);
+}
+
+.data .face i:nth-child(4n + 1) {
+  background: var(--on-brand);
+}
+
+/* The code */
+.code {
+  --z: -1;
+}
+
+.code .face {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7cqw;
+  padding: 3cqw;
+  background: #15171c;
+}
+
+.code .face i {
+  flex: 1;
+  width: var(--long, 40%);
+  margin-left: var(--in, 0);
+  border-radius: 2cqw;
+  background: #5cc8a4;
+  transform-origin: 0 50%;
+}
+
+.code .face i:nth-child(3n + 2) {
+  --in: 6%;
+  --long: 58%;
+  background: #f3c969;
+}
+
+.code .face i:nth-child(3n) {
+  --in: 12%;
+  --long: 74%;
+  background: #8fa3c8;
+}
+
+.code .face i:nth-child(4n) {
+  --long: 30%;
+}
+
+.pin[data-step="2"] .code .face i {
+  animation: type 3.6s var(--out) infinite;
+}
+
+.pin[data-step="2"] .code .face i:nth-child(2n) {
+  animation-delay: 0.3s;
+}
+
+.pin[data-step="2"] .code .face i:nth-child(3n) {
+  animation-delay: 0.6s;
+}
+
+@keyframes type {
+  0% {
+    scale: 0 1;
+  }
+  45%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* The page itself: sketch, photo, garden */
+.picture .face {
+  background: #fdfcf8;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 7%),
+    0 4cqw 7cqw -3cqw rgb(0 0 0 / 42%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  height: var(--bar);
+  padding: 0 1.8cqw;
+  background: #f0f0f2;
+  color: #55555e;
+  font-size: clamp(10px, 1.8cqw, 14px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.bar i {
+  width: 1.3cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c9c9d1;
+}
+
+.bar span {
+  margin-left: 1cqw;
+  white-space: nowrap;
+  animation: address 0.7s steps(18) both;
+}
+
+@keyframes address {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.page {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.page > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page img {
+  object-fit: cover;
+  opacity: clamp(0, var(--live) * 6.2 - var(--n), 1);
+}
+
+.pencilLine,
+.rollerLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 128;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: calc(1 - var(--drawn));
+}
+
+.rollerLine {
+  stroke-width: 200;
+  stroke-linejoin: miter;
+  stroke-dashoffset: calc(1 - var(--rolled));
+}
+
+/* The tools */
+.tools {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  overflow: visible;
+  transform: translateZ(3px);
+}
+
+.wood {
+  fill: #f0cfa0;
+}
+
+.lead {
+  fill: #2c2c30;
+}
+
+.body {
+  fill: var(--brand);
+}
+
+.edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--on-brand) 28%, transparent);
+  stroke-width: 3;
+}
+
+.metal {
+  fill: #b9bbc2;
+}
+
+.rubber {
+  fill: #ef8f8f;
+}
+
+.wire {
+  fill: none;
+  stroke: #8d9098;
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+
+.grip {
+  fill: var(--panel);
+}
+
+.drum {
+  fill: #c3a27c;
+}
+
+/* Words on the page: first boxes, then the real thing */
+.text {
+  --z: 1;
+}
+
+.glass,
+.wires,
+.real {
+  position: absolute;
+  inset: var(--bar) 0 0;
+}
+
+.glass {
+  border: 2px solid rgb(255 255 255 / 75%);
+  border-radius: 1.8cqw;
+  background: rgb(255 255 255 / 14%);
+  opacity: clamp(0, var(--open) * 3, 1);
+}
+
+.wires {
+  clip-path: inset(0 0 0 calc(var(--rolled) * 100%));
+}
+
+.wires i {
+  position: absolute;
+  left: 9%;
+  bottom: 23%;
+  width: 46%;
+  height: 8%;
+  border-radius: 1cqw;
+  background: var(--panel);
+  scale: clamp(0, (var(--drawn) - 0.72) * 6, 1) 1;
+  transform-origin: 0 50%;
+}
+
+.wires i:nth-child(1) {
+  left: 6%;
+  top: 4%;
+  bottom: auto;
+  width: 88%;
+  height: 9.5%;
+  border: 0.45cqw solid var(--panel);
+  border-radius: 5cqw;
+  background: #fdfcf8;
+  scale: clamp(0, (var(--drawn) - 0.12) * 5, 1) 1;
+}
+
+.wires i:nth-child(3) {
+  bottom: 12%;
+  width: 34%;
+  scale: clamp(0, (var(--drawn) - 0.82) * 6, 1) 1;
+}
+
+.wires i:nth-child(4) {
+  left: auto;
+  right: 7.4%;
+  top: 5.7%;
+  bottom: auto;
+  width: 16%;
+  height: 6.2%;
+  border-radius: 3cqw;
+  scale: clamp(0, (var(--drawn) - 0.3) * 6, 1) 1;
+}
+
+.real {
+  clip-path: inset(0 calc((1 - var(--rolled)) * 100%) 0 0);
+}
+
+.menu {
+  position: absolute;
+  inset: 4% 6% auto;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  height: 9.5%;
+  padding: 0 2.4cqw;
+  border-radius: 5cqw;
+  background: #fff;
+  color: #39443d;
+  font-size: 1.65cqw;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.menu b {
+  margin-right: 3cqw;
+  font-size: 1.95cqw;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #14301f;
+}
+
+.real strong {
+  position: absolute;
+  inset: auto 6% 9% 9%;
+  display: grid;
+  align-items: end;
+  color: #fff;
+  font-size: 6.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-shadow: 0 0.2cqw 1.6cqw rgb(0 0 0 / 45%);
+}
+
+.real strong span {
+  grid-area: 1 / 1;
+  max-width: 9.5em;
+  opacity: clamp(0, 1 - var(--live) * 5, 1);
+}
+
+.real strong span + span {
+  opacity: clamp(0, var(--live) * 4 - 1.6, 1);
+  translate: 0 calc((1 - clamp(0, var(--live) * 4 - 1.6, 1)) * 4cqw);
+}
+
+.top {
+  --z: 1.5;
+}
+
+.button {
+  position: absolute;
+  right: 7.2%;
+  top: calc(var(--bar) + 86cqw * 0.625 * 0.052);
+  display: grid;
+  place-items: center;
+  width: 16.6%;
+  height: calc(86cqw * 0.625 * 0.071);
+  border-radius: 4cqw;
+  background: #1f7a35;
+  color: #fff;
+  font-size: 1.6cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: clamp(0, var(--rolled) * 14 - 12.6, 1);
+}
+
+/* Lines that hold the layers together while they are apart */
+.rod {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  height: calc(var(--lift) * 3);
+  background: repeating-linear-gradient(rgb(255 255 255 / 80%) 0 6px, transparent 6px 12px);
+  opacity: clamp(0, var(--open) * 3 - 1.5, 1);
+  transform-origin: 0 100%;
+  transform: translateZ(calc(var(--lift) * -2 * var(--open))) rotateX(-90deg) scaleY(var(--open));
+}
+
+.rod + .rod {
+  left: auto;
+  right: 0;
+}
+
+.rod + .rod + .rod {
+  bottom: auto;
+  top: calc(var(--lift) * -3);
+  left: 0;
+}
+
+/* Names of the layers. They are turned back so that they always face the visitor. */
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.85em;
+  border-radius: 0.7em;
+  background: #fff;
+  color: #1b1a17;
+  font-size: clamp(12px, 2.2cqw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: clamp(0, var(--open) * 5 - 4, 1);
+  transform: rotateZ(calc(var(--open) * var(--turn))) rotateX(calc(var(--open) * var(--tilt) * -1)) translateZ(24cqw)
+    translate(var(--aside, -72%), -50%) scale(1.36);
+}
+
+.tag img {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Sticky notes on the plan */
+.note {
+  --from: 0.25;
+  --show: clamp(0, (var(--drawn) - var(--from)) * 7, 1);
+  --gone: clamp(0, var(--rolled) * 7, 1);
+  position: absolute;
+  left: -1%;
+  top: 17%;
+  padding: 1.5cqw 2.2cqw;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: clamp(13px, 2.6cqw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  box-shadow: 0 1.2cqw 2cqw -1cqw rgb(0 0 0 / 40%);
+  opacity: calc(var(--show) * (1 - var(--gone)));
+  rotate: -5deg;
+  scale: calc(1.5 - var(--show) * 0.5);
+  translate: 0 calc(var(--gone) * -8cqw);
+}
+
+.note + .note {
+  --from: 0.5;
+  left: auto;
+  right: -1%;
+  top: 46%;
+  rotate: 4deg;
+}
+
+.note + .note + .note {
+  --from: 0.75;
+  right: 6%;
+  top: 4%;
+  rotate: -3deg;
+}
+
+/* Colour cards and type of the design */
+.fan,
+.type {
+  --show: clamp(0, var(--rolled) * 4 - 0.4, 1);
+  position: absolute;
+  opacity: var(--show);
+  transition:
+    opacity 0.35s,
+    translate 0.5s var(--out);
+}
+
+.pin:is([data-step="2"], [data-step="3"]) :is(.fan, .type) {
+  opacity: 0;
+  translate: 0 6cqw;
+}
+
+.fan {
+  left: 3%;
+  bottom: 4%;
+}
+
+.fan i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 7.4cqw;
+  height: 19cqw;
+  border: 0.7cqw solid #fff;
+  border-bottom-width: 4cqw;
+  border-radius: 1cqw;
+  background: #d8b083;
+  box-shadow: 0 1cqw 2cqw -1cqw rgb(0 0 0 / 45%);
+  transform-origin: 50% 92%;
+  rotate: calc((var(--rolled) - 0.35) * -42deg);
+}
+
+.fan i:nth-child(2) {
+  background: #2f7d3b;
+  rotate: calc((var(--rolled) - 0.35) * -14deg);
+}
+
+.fan i:nth-child(3) {
+  background: #8fb9cf;
+  rotate: calc((var(--rolled) - 0.35) * 14deg);
+}
+
+.fan i:nth-child(4) {
+  background: #b3246e;
+  rotate: calc((var(--rolled) - 0.35) * 42deg);
+}
+
+.type {
+  right: 0;
+  top: 40%;
+  padding: 1cqw 2.4cqw 1.6cqw;
+  border-radius: 1.6cqw;
+  background: var(--panel);
+  color: #fff;
+  font-size: 8cqw;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  rotate: calc(18deg - var(--show) * 12deg);
+}
+
+/* Live: phone, first visitor, first customer */
+.phone {
+  --show: clamp(0, var(--live) * 4 - 0.6, 1);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18cqw;
+  opacity: var(--show);
+  translate: 0 calc((1 - var(--show)) * 30cqw);
+  rotate: calc((1 - var(--show)) * 14deg);
+}
+
+.live {
+  --show: clamp(0, var(--live) * 5 - 0.2, 1);
+  position: absolute;
+  left: 2%;
+  top: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.55em 0.95em;
+  border-radius: 0.8em;
+  background: #0c7f4b;
+  color: #fff;
+  font-size: clamp(14px, 2.8cqw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: var(--show);
+  scale: calc(0.4 + var(--show) * 0.6);
+  rotate: calc((1 - var(--show)) * -30deg);
+}
+
+.live svg {
+  font-size: 1.2em;
+}
+
+.cursor {
+  --show: clamp(0, var(--live) * 4 - 2, 1);
+  position: absolute;
+  left: 85%;
+  top: 19%;
+  width: clamp(20px, 4.4cqw, 34px);
+  overflow: visible;
+  opacity: clamp(0, var(--show) * 4, 1);
+  translate: calc((1 - var(--show)) * -46cqw) calc((1 - var(--show)) * 34cqw);
+}
+
+.cursor path {
+  fill: #15171c;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.message {
+  --show: clamp(0, var(--live) * 5 - 3.9, 1);
+  position: absolute;
+  left: 0;
+  bottom: 1%;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.75em 1.1em 0.75em 0.8em;
+  border-radius: 1em;
+  background: #fff;
+  color: #45454c;
+  font-size: clamp(12px, 2.1cqw, 16px);
+  line-height: 1.35;
+  box-shadow: 0 1.6cqw 3.4cqw -1.4cqw rgb(0 0 0 / 45%);
+  opacity: var(--show);
+  scale: calc(0.6 + var(--show) * 0.4);
+  transform-origin: 0 100%;
+}
+
+.message svg {
+  flex: none;
+  width: 2.3em;
+  height: 2.3em;
+  padding: 0.42em;
+  border-radius: 50%;
+  background: #1c8f4d;
+  color: #fff;
+}
+
+.message b {
+  display: block;
+  color: #15171c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .build {
+    height: 440svh;
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .pin[data-step="2"] .float {
+    animation: float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -1.6cqw;
+  }
+}
+
+/* Phones and tablets: title, stage, and one step at a time below it */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .pin {
+    padding-top: 78px;
+  }
+
+  .panel {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: 0;
+    padding: 24px calc(var(--side) - 8px) 24px;
+    border-radius: 26px;
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .words h3 {
+    max-width: 12ch;
+    font-size: clamp(29px, min(10vw, 6vh), 60px);
+  }
+
+  .stage {
+    --lift: 17cqw;
+    grid-row: 2;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 1.08;
+  }
+
+  .tag {
+    --aside: -38%;
+  }
+
+  .message {
+    bottom: -10%;
+    padding: 0.55em 0.95em 0.55em 0.6em;
+  }
+
+  .message svg {
+    width: 2em;
+    height: 2em;
+  }
+
+  .sheet {
+    width: 96cqw;
+    height: calc(var(--bar) + 96cqw * 0.625);
+  }
+
+  .button {
+    top: calc(var(--bar) + 96cqw * 0.625 * 0.052);
+    height: calc(96cqw * 0.625 * 0.071);
+  }
+
+  .words ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 8px;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .words li {
+    display: contents;
+  }
+
+  .words li > i {
+    grid-row: 1;
+    height: 5px;
+  }
+
+  .words button,
+  .words li > div {
+    grid-column: 1 / -1;
+    transition:
+      opacity 0.4s,
+      translate 0.5s var(--out);
+    opacity: 0;
+    translate: 0 14px;
+    pointer-events: none;
+  }
+
+  .words button {
+    grid-row: 2;
+    margin-top: 16px;
+    padding: 0;
+    font-size: clamp(34px, 11vw, 64px);
+  }
+
+  .words li > div {
+    grid-row: 3;
+    grid-template-rows: 1fr;
+    margin-top: 6px;
+  }
+
+  .words p {
+    max-width: min(34ch, 100% - 44px); /* Room for the button back to the top */
+    min-height: 2.9em;
+    font-size: clamp(16px, 4.4vw, 21px);
+  }
+
+  .words p::after {
+    display: none;
+  }
+
+  .words [data-now="true"] :is(button, div) {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* A phone held sideways */
+@media (max-height: 520px) and (orientation: landscape) {
+  .pin {
+    padding-top: 76px;
+  }
+
+  .panel {
+    padding-block: 12px;
+  }
+
+  .words h3 {
+    max-width: none;
+    font-size: 19px;
+  }
+
+  .words ol {
+    margin-top: 8px;
+  }
+
+  .words button {
+    padding: 3px 0;
+    font-size: 26px;
+  }
+
+  .words p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .words p::after {
+    height: 6px;
+  }
+
+  .stage {
+    width: min(100%, (100svh - 110px) * 1.35);
+  }
+}
+
+/* Without motion, all four steps can be read at once */
+@media (prefers-reduced-motion: reduce) {
+  .words ol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+    margin-top: 24px;
+  }
+
+  .words li {
+    display: block;
+  }
+
+  .words li > i {
+    display: none;
+  }
+
+  .words :is(button, li > div) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: none;
+  }
+
+  .words button {
+    margin-top: 0;
+    font-size: clamp(28px, min(3.4vw, 6vh), 48px);
+  }
+
+  .words p {
+    min-height: 0;
+  }
+}
+
+/* On phones the message hangs below the picture */
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) and (orientation: portrait),
+  (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .words ol {
+    margin-top: 16vw;
+  }
+}

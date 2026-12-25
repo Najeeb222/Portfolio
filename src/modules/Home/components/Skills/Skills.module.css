@@ -1,0 +1,333 @@
+.skills {
+  padding-top: var(--gap);
+}
+
+.track {
+  height: 560svh;
+}
+
+.stage {
+  --focus: var(--on-brand);
+  --bar: var(--on-brand);
+  --mono-filter: none;
+  position: sticky;
+  top: 8px;
+  height: calc(100svh - 16px);
+  min-height: 480px;
+  overflow: hidden;
+  margin-inline: 8px;
+  border-radius: 32px;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* The cube */
+.scene {
+  position: absolute;
+  inset: 76px 0 0 38%;
+}
+
+.scene canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.scene canvas:active {
+  cursor: grabbing;
+}
+
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The words, all in the same place */
+.texts {
+  position: absolute;
+  inset: 80px auto 96px max(calc(var(--side) - 8px), calc((100vw - 1440px) / 2 + var(--side) - 8px));
+  display: grid;
+  align-items: center;
+  width: min(39vw, 590px);
+  pointer-events: none;
+}
+
+.text {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+.text > * {
+  opacity: 0;
+  translate: 0 -26px;
+  transition:
+    opacity 0.22s,
+    translate 0.25s;
+}
+
+.text[data-on="true"] {
+  visibility: visible;
+  transition: none;
+}
+
+.text[data-on="true"] > * {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.5s 0.2s,
+    translate 0.8s 0.2s var(--out);
+}
+
+.text[data-on="true"] > :nth-child(2) {
+  transition-delay: 0.27s;
+}
+
+.text[data-on="true"] > :nth-child(3) {
+  transition-delay: 0.34s;
+}
+
+/* The next words wait below, the last ones leave upwards */
+.text[data-on="true"] ~ .text > * {
+  translate: 0 40px;
+}
+
+.text h3 {
+  margin-left: -0.04em;
+  font-size: clamp(52px, 7.2vw, 122px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.text > p {
+  max-width: 28ch;
+  margin-top: clamp(18px, 2vw, 30px);
+  font-size: clamp(19px, 1.65vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.text .tech {
+  margin-top: clamp(20px, 2.2vw, 34px);
+}
+
+.text .tech img {
+  padding: 3px;
+  border-radius: 7px;
+  background: #fff;
+}
+
+/* The buttons */
+.steer {
+  position: absolute;
+  bottom: 26px;
+  left: max(calc(var(--side) - 8px), calc((100vw - 1440px) / 2 + var(--side) - 8px));
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--on-brand) 10%, transparent);
+}
+
+.steer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 17px;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 650;
+  color: inherit;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.steer [aria-pressed="true"] {
+  background: var(--on-brand);
+  color: var(--brand);
+}
+
+.mix {
+  position: absolute;
+  top: 98px;
+  right: max(calc(var(--side) - 8px), calc((100vw - 1440px) / 2 + var(--side) - 8px));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 650;
+  color: #17171a;
+  transition: translate 0.3s var(--out);
+}
+
+.mix:hover {
+  translate: 0 -2px;
+}
+
+.mix:active {
+  translate: 0 1px;
+}
+
+.mix svg {
+  font-size: 22px;
+  transition: rotate 0.5s var(--out);
+}
+
+.mix:hover svg {
+  rotate: 180deg;
+}
+
+/* Upright tablets and phones: the cube above, the words below */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .stage {
+    border-radius: 26px;
+  }
+
+  .scene {
+    inset: 72px 0 calc(290px + 2svh) 0;
+  }
+
+  .texts {
+    inset: auto calc(var(--side) - 8px) 80px;
+    align-items: start;
+    width: auto;
+    height: calc(204px + 2svh);
+  }
+
+  .text h3 {
+    font-size: clamp(38px, 11.6vw, 84px);
+  }
+
+  .text > p {
+    max-width: 34ch;
+    margin-top: 12px;
+    font-size: clamp(16.5px, 4.5vw, 24px);
+  }
+
+  .text .tech {
+    margin-top: 14px;
+  }
+
+  .steer {
+    left: 50%;
+    bottom: 14px;
+    gap: 0;
+    translate: -50% 0;
+  }
+
+  .steer button {
+    min-height: 46px;
+    padding: 0 clamp(7px, 2.5vw, 18px);
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+
+  .mix {
+    top: 86px;
+    right: 14px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 359px) {
+  .mix {
+    top: 80px;
+    padding: 0 12px;
+  }
+
+  .mix span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage {
+    min-height: 0;
+  }
+
+  .scene {
+    inset: 60px 0 0 48%;
+  }
+
+  .texts {
+    inset-block: 66px 66px;
+    width: 46vw;
+  }
+
+  .text h3 {
+    font-size: clamp(30px, 5.6vw, 48px);
+  }
+
+  .text > p {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .text .tech {
+    margin-top: 12px;
+  }
+
+  .steer {
+    bottom: 10px;
+  }
+}
+
+/* Without motion everything stands still and can be read at once */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    padding: 64px calc(var(--side) - 8px) 100px;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    height: min(520px, 90vw);
+  }
+
+  .texts {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px;
+    width: auto;
+    height: auto;
+  }
+
+  .text {
+    grid-area: auto;
+    visibility: visible;
+  }
+
+  .text > * {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+
+  .text h3 {
+    font-size: clamp(34px, 4vw, 56px);
+  }
+
+  .mix {
+    display: none;
+  }
+}
