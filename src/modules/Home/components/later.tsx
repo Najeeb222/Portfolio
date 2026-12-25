@@ -11,28 +11,35 @@ const ProjectsCode = dynamic(() => near("projects", 3).then(() => import("./Proj
 const ExperienceCode = dynamic(() => near("experience", 4).then(() => import("./Experience/Experience")));
 const ContactCode = dynamic(() => near("contact", 5).then(() => import("./ContactWithMe/ContactWithMe")));
 
+/** Until the visitor looks around, the browser does not have to lay these sections out (see .later in index.css). */
+const Later = ({ children }: { children: React.ReactNode }) => (
+  <div className="later">
+    <Suspense>{children}</Suspense>
+  </div>
+);
+
 export const About = () => (
-  <Suspense>
+  <Later>
     <AboutCode />
-  </Suspense>
+  </Later>
 );
 export const Skills = () => (
-  <Suspense>
+  <Later>
     <SkillsCode />
-  </Suspense>
+  </Later>
 );
 export const Projects = () => (
-  <Suspense>
+  <Later>
     <ProjectsCode />
-  </Suspense>
+  </Later>
 );
 export const Experience = () => (
-  <Suspense>
+  <Later>
     <ExperienceCode />
-  </Suspense>
+  </Later>
 );
 export const ContactWithMe = () => (
-  <Suspense>
+  <Later>
     <ContactCode />
-  </Suspense>
+  </Later>
 );

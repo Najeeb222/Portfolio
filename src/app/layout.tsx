@@ -3,7 +3,6 @@ import { Schibsted_Grotesk } from "next/font/google";
 import { site } from "@constants/site";
 import "../index.css";
 import ThemeScript from "@components/ThemeScript/ThemeScript";
-import Providers from "./providers";
 
 const font = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font" });
 
@@ -41,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeScript />
       </head>
       <body>
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

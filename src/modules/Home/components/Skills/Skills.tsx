@@ -1,5 +1,6 @@
 "use client";
 
+import { calm } from "@components/Calm/Calm";
 import { ShuffleRounded } from "@components/icons";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -142,7 +143,7 @@ const Skills = () => {
     const theme = new MutationObserver(paint);
     const start = () => {
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      cube.current = openScene("cube", box.current!, { still }, () => setFailed(true));
+      cube.current = openScene("cube", box.current!, { still }, { onFail: () => setFailed(true) });
       theme.observe(document.documentElement, { attributeFilter: ["data-colour", "data-theme"] });
       paint().catch(() => setFailed(true));
       if (!still) follow(scrollYProgress.get());
@@ -231,4 +232,4 @@ const Skills = () => {
   );
 };
 
-export default Skills;
+export default calm(Skills);

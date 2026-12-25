@@ -1,5 +1,6 @@
 "use client";
 
+import { calm } from "@components/Calm/Calm";
 import { ArrowOutwardRounded } from "@components/icons";
 import { useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
@@ -120,4 +121,4 @@ const Experience = () => (
   </section>
 );
 
-export default Experience;
+export default calm(Experience);

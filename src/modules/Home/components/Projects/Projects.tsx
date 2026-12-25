@@ -1,5 +1,6 @@
 "use client";
 
+import { calm } from "@components/Calm/Calm";
 import { ArrowOutwardRounded } from "@components/icons";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -117,4 +118,4 @@ const Projects = () => {
   );
 };
 
-export default Projects;
+export default calm(Projects);

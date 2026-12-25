@@ -1,7 +1,7 @@
 export const site = {
   name: "Najeeb Ullah",
   role: "Full Stack and 3D Web Developer",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-seven-tau-28.vercel.app",
   description:
     "Najeeb Ullah designs and builds 3D websites and full stack web apps with Next.js, React, Three.js, Node.js and MongoDB. See 27 projects, from a Dubai healthcare group to jewellery, property and point-of-sale software.",
   email: "najeeb13750@gmail.com",

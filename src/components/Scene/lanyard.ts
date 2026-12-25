@@ -2,7 +2,7 @@
 // Copyright (c) 2026 David Haz. MIT + Commons Clause: free to use inside a website, not to resell or share on its own.
 // Changed here:
 // - it runs without the page, so a background thread can draw it (see openScene.ts)
-// - its materials are prepared before the first picture, and it can wait until the opening animation is over
+// - its materials are prepared before the first picture, and it tells the page when that picture is there
 // - on touch screens a sideways swipe moves the card, and an up or down swipe still scrolls the page
 // - without breeze (reduced motion) the drawing really stops once the card hangs still
 
@@ -44,7 +44,6 @@ export interface LanyardSettings {
   interactive: boolean;
   intro: boolean;
   still: boolean; // No motion wanted
-  waiting: boolean; // Everything is ready, but the card does not drop yet
 }
 
 interface Images {
@@ -865,8 +864,7 @@ const DEFAULTS: LanyardSettings = {
   breeze: 0.5,
   interactive: true,
   intro: true,
-  still: false,
-  waiting: false
+  still: false
 };
 
 export const startLanyard = (canvas: HTMLCanvasElement, options: Partial<LanyardSettings>, tell: Tell): Scene => {
@@ -1249,7 +1247,7 @@ export const startLanyard = (canvas: HTMLCanvasElement, options: Partial<Lanyard
   };
 
   const start = () => {
-    if (raf || !ready || settings.waiting || !visible || !alive) return;
+    if (raf || !ready || !visible || !alive) return;
     sim.calm = 0;
     last = performance.now();
     raf = nextFrame(tick);
@@ -1349,6 +1347,7 @@ export const startLanyard = (canvas: HTMLCanvasElement, options: Partial<Lanyard
         if (!alive) return;
         ready = true;
         render();
+        tell('ready');
         start();
       });
     },

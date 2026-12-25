@@ -205,6 +205,12 @@ svg {
   padding-inline: var(--side);
 }
 
+/* Sections below the first screen. On a fresh visit their layout waits until the visitor looks around (near.ts) */
+:root[data-fresh] .later:not([data-open]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vw auto 2400px;
+}
+
 .skip {
   position: fixed;
   left: 16px;

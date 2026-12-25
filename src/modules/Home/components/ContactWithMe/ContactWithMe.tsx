@@ -1,5 +1,6 @@
 "use client";
 
+import { calm } from "@components/Calm/Calm";
 import {
   CheckCircleRounded,
   ContentCopyRounded,
@@ -185,4 +186,4 @@ const ContactWithMe = () => {
   );
 };
 
-export default ContactWithMe;
+export default calm(ContactWithMe);

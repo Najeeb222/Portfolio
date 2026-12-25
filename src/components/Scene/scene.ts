@@ -1,8 +1,8 @@
 /** A mouse or finger on the canvas, in pixels from its top left corner. */
 export type Point = { kind: "down" | "move" | "up" | "cancel" | "leave"; x: number; y: number; touch: boolean };
 
-/** What a scene tells the page: it caught the pointer, it needs another cursor, or 3D does not work here. */
-export type News = "held" | "failed" | { cursor: string };
+/** What a scene tells the page: it can be seen, it caught the pointer, it needs another cursor, or 3D does not work here. */
+export type News = "ready" | "held" | "failed" | { cursor: string };
 
 /** A 3D drawing. It knows nothing about the page, so it can run in a background thread. */
 export type Scene = {

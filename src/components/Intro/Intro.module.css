@@ -6,7 +6,7 @@
   place-items: center;
   overflow: hidden;
   pointer-events: none;
-  animation: leave 0.2s 1.98s linear both;
+  animation: leave 0.15s 1.35s linear both;
 }
 
 @keyframes leave {
@@ -23,8 +23,8 @@
   transform-origin: 0 0;
   will-change: transform;
   animation:
-    shrink 0.78s 1.25s cubic-bezier(0.76, 0, 0.18, 1) both,
-    round 0.5s 1.25s linear both;
+    shrink 0.6s 0.8s cubic-bezier(0.76, 0, 0.18, 1) both,
+    round 0.4s 0.8s linear both;
 }
 
 @keyframes shrink {
@@ -51,7 +51,7 @@
   position: relative;
   display: flex;
   gap: calc(var(--key) * 0.12);
-  animation: away 0.3s 1.2s ease-in both;
+  animation: away 0.22s 0.76s ease-in both;
 }
 
 @keyframes away {
@@ -82,7 +82,7 @@
   font-size: calc(var(--key) * 0.46);
   font-weight: 800;
   line-height: 1;
-  animation: press 0.34s calc(0.2s + var(--i) * 0.13s) ease-out both;
+  animation: press 0.28s calc(0.06s + var(--i) * 0.085s) ease-out both;
 }
 
 /* The bright colour under the letter */
@@ -92,7 +92,7 @@
   justify-self: stretch;
   align-self: stretch;
   background: var(--lit);
-  animation: light 0.12s calc(0.2s + var(--i) * 0.13s) linear both;
+  animation: light 0.1s calc(0.06s + var(--i) * 0.085s) linear both;
 }
 
 .key em {

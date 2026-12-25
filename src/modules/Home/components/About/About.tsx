@@ -1,3 +1,6 @@
+"use client";
+
+import { calm } from "@components/Calm/Calm";
 import Build from "../Build/Build";
 import World from "./World";
 
@@ -8,4 +11,4 @@ const About = () => (
   </section>
 );
 
-export default About;
+export default calm(About);
