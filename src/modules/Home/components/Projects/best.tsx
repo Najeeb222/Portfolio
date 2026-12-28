@@ -174,11 +174,11 @@ export const best: Item[] = [
     ],
   },
   {
-    slug: "orazur",
+    slug: "lorris-frank",
     film: true,
     points: [
       "An opening film that follows your scroll",
-      "Three questions to find your scent",
+      "Pick a mood and find your scent",
       "A map of where each note grows",
     ],
     icon: "/objects/small/bottle.webp",
@@ -186,6 +186,6 @@ export const best: Item[] = [
     front: "#38210a",
     bright: "#38210a",
     onBright: "#ffffff",
-    things: [{ file: "bottle", x: 31, y: 2, w: 24, turn: 5 }],
+    things: [{ file: "bottle", x: -33, y: 3, w: 21, turn: -5 }],
   },
 ].map(({ slug, ...item }) => ({ ...item, project: getProject(slug)! }));

@@ -319,14 +319,14 @@ export const projects: Project[] = [
     phone: false
   },
   {
-    slug: "orazur",
-    name: "ORAZUR",
+    slug: "lorris-frank",
+    name: "Lorris Frank",
     kind: "Perfume house, Dubai",
     group: "3d",
-    url: "https://majestic-lightcyan-wren-50.hostingersite.com/",
-    summary: "A perfume house in royal blue and gold, told from a single falling drop.",
-    about: "ORAZUR opens on a drop of gold above still blue water. From there it introduces three perfumes, helps visitors find theirs, shows where each note is grown and explains how to refill the bottle.",
-    note: "ORAZUR is a sample brand, made to show the design.",
+    url: "https://lorrisfrank.com/",
+    summary: "A raw amber stone breaks open, and the perfume bottle is inside.",
+    about: "Lorris Frank opens on a glowing amber stone. As you scroll it cracks, bursts and leaves a bottle of White Frost standing on the pieces. From there the site introduces three perfumes, helps visitors find theirs, shows where each note is grown and explains how to refill the bottle.",
+    note: "Lorris Frank is a sample brand, made to show the design.",
     tech: [
       "Next.js",
       "TypeScript",
@@ -346,21 +346,21 @@ export const projects: Project[] = [
     gallery: [
       {
         image: 2,
-        title: "One drop of gold",
-        text: "The opening film moves with your scroll, from the first drop to the finished bottle.",
-        alt: "A blue and gold ORAZUR perfume bottle standing on water"
+        title: "Born from amber",
+        text: "The opening film moves with your scroll, from the first crack in the stone to the finished bottle.",
+        alt: "An amber Lorris Frank perfume bottle inside a ring of gold light and flying amber pieces"
       },
       {
         image: 3,
         title: "Gold dust writes the name",
-        text: "Thousands of specks drift across the dark and gather into one word.",
-        alt: "Gold particles forming the word ORAZUR on dark blue"
+        text: "Thousands of specks gather into a drop, then into the name.",
+        alt: "Gold particles forming the name Lorris Frank on dark blue"
       },
       {
         image: 4,
         title: "Find your scent",
         text: "Choose fresh, warm or dark, and the site suggests one of three perfumes.",
-        alt: "A choice of fresh, warm or dark beside a perfume bottle"
+        alt: "A choice of fresh, warm or dark beside a blue Lorris Frank bottle"
       },
       {
         image: 5,
