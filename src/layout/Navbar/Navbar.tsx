@@ -24,17 +24,30 @@ const Navbar = () => {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const close = () => setOpen(false);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    const wide = matchMedia("(min-width: 861px)"); // The links are in the bar there, for example after turning a tablet
     document.body.style.overflow = "hidden";
     addEventListener("keydown", onKey);
+    wide.addEventListener("change", close);
     return () => {
       document.body.style.overflow = "";
       removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
     };
   }, [open]);
 
   return (
     <header className={s.header} data-veil={current !== "" && current !== "home"}>
+      {/* Lies over the page while the menu is open: a tap or a swipe beside the menu closes it */}
+      <div
+        className={s.shade}
+        data-open={open}
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        onTouchMove={() => setOpen(false)}
+        onWheel={() => setOpen(false)}
+      />
       <div className={s.bar} data-open={open}>
         <a href="#home" className={s.brand} onClick={() => setOpen(false)}>
           <span>

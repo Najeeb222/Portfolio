@@ -118,9 +118,15 @@
 
 html {
   position: relative;
-  scroll-behavior: smooth;
   scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Only once the page has loaded. After a reload the browser would glide to where the half-loaded page ended */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-loaded] {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -226,10 +232,6 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
